@@ -116,7 +116,9 @@ async function testConnection() {
     }
   }
 }
-void testConnection();
+if (import.meta.env.DEV) {
+  void testConnection();
+}
 
 export function subscribeAuth(callback: (user: User | null) => void): Unsubscribe {
   return onAuthStateChanged(auth, callback);
